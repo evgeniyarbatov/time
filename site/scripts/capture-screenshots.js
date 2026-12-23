@@ -72,7 +72,7 @@ const waitForServer = async () => {
     try {
       const response = await fetch(baseUrl, { method: "GET" });
       if (response.ok) return;
-    } catch (error) {
+    } catch {
       // Keep polling until the preview server is ready.
     }
     await new Promise((resolve) => setTimeout(resolve, 200));
