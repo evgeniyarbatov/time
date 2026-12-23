@@ -35,4 +35,8 @@ export default [
       ],
     },
   },
+  {
+    files: ['**/*.test.jsx'],
+    languageOptions: { globals: globals.node },
+  },
 ]
