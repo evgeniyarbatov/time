@@ -1,5 +1,6 @@
 const CACHE_VERSION = "v3";
-const CACHE_NAME = `time-cache-${CACHE_VERSION}`;
+const CACHE_PREFIX = "time-cache-";
+const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const CORE_ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./clock.svg"];
 
 self.addEventListener("install", (event) => {
@@ -18,7 +19,8 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            // Sites on the same origin share Cache Storage; keep their caches.
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
             .map((key) => caches.delete(key))
         )
       )

@@ -63,6 +63,29 @@ describe("service worker offline behavior", () => {
     );
   });
 
+  it("deletes only its own outdated caches on activate", async () => {
+    const { caches, listeners } = setupServiceWorkerEnv();
+    await loadServiceWorker();
+
+    let waitPromise;
+    const waitUntil = (promise) => {
+      waitPromise = promise;
+    };
+    listeners.install({ waitUntil });
+    await waitPromise;
+    const currentCache = caches.open.mock.calls[0][0];
+    caches.keys.mockResolvedValue([
+      "time-cache-old",
+      currentCache,
+      "other-site-cache-v1",
+    ]);
+
+    listeners.activate({ waitUntil });
+    await waitPromise;
+
+    expect(caches.delete.mock.calls).toEqual([["time-cache-old"]]);
+  });
+
   it("falls back to index.html when a navigation request is offline", async () => {
     const { caches, listeners } = setupServiceWorkerEnv();
     caches.match.mockResolvedValue("offline-index");
