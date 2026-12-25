@@ -11,11 +11,11 @@ const getCookieValue = (name) => {
   }
 };
 
-const setCookie = (name, value, maxAgeSeconds) => {
+const setCookie = (name, value, maxAgeSeconds, path) => {
   try {
     document.cookie = `${name}=${encodeURIComponent(
       value
-    )}; max-age=${maxAgeSeconds}; path=/`;
+    )}; max-age=${maxAgeSeconds}; path=${path}`;
   } catch {
     return;
   }
@@ -89,7 +89,14 @@ const ClockTracker = () => {
   }, []);
 
   useEffect(() => {
-    setCookie(LAST_ACCESS_COOKIE, Date.now(), 60 * 60 * 24 * 365);
+    // Earlier versions set this cookie on "/", exposing it to sibling Pages sites.
+    setCookie(LAST_ACCESS_COOKIE, "", 0, "/");
+    setCookie(
+      LAST_ACCESS_COOKIE,
+      Date.now(),
+      60 * 60 * 24 * 365,
+      import.meta.env.BASE_URL
+    );
   }, []);
 
   const elapsedParts = [

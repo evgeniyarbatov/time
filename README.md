@@ -15,7 +15,7 @@ A full-screen local clock for setting watches and clocks: https://evgeniyarbatov
 
 - A React + Vite single page. Ticks are aligned to the wall-clock second, so the display changes exactly when the second does.
 - A service worker caches the page for offline use.
-- A cookie stores the last-visit timestamp.
+- A cookie scoped to `/time/` stores the last-visit timestamp.
 - Every push to `main` runs the tests, builds the site and deploys it to GitHub Pages.
 
 ## How to run
