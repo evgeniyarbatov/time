@@ -35,7 +35,10 @@ const withTimezone = async (timeZone, run) => {
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.unstubAllEnvs();
   document.cookie = "lastAccessedAt=; max-age=0; path=/";
+  document.cookie = "lastAccessedAt=; max-age=0; path=/time/";
+  window.history.replaceState(null, "", "/");
 });
 
 describe.each([
@@ -120,6 +123,20 @@ it("shows elapsed time from the lastAccessedAt cookie", async () => {
       screen.getByText("Last accessed 2 hours and 5 minutes ago")
     ).toBeInTheDocument();
   });
+});
+
+it("keeps the lastAccessedAt cookie within the app's base path", () => {
+  // Vitest ignores the configured Vite base and reports "/".
+  vi.stubEnv("BASE_URL", "/time/");
+  document.cookie = "lastAccessedAt=1; path=/";
+  window.history.replaceState(null, "", "/time/");
+
+  render(<ClockTracker />);
+
+  expect(document.cookie).toMatch(/^lastAccessedAt=\d{13}$/);
+
+  window.history.replaceState(null, "", "/other/");
+  expect(document.cookie).toBe("");
 });
 
 it("shows colons on desktop but hides them on mobile", () => {
