@@ -19,7 +19,7 @@ Installs npm deps and starts the Vite dev server in `site/`, at `/time/`.
 
 ## Other Makefile targets
 
-- `make test` — run vitest unit tests.
+- `make test` — run vitest unit tests; fails if coverage drops.
 - `make screenshots` — capture Playwright screenshots (needs browser deps).
 - `make build` — production build into `site/dist`.
 
